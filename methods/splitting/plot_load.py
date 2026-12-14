@@ -17,10 +17,13 @@ ratio = 1.86 # 1.618
 width = 5.9006*1
 height = width / ratio
 scale = 1
+fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
 chalk_dir = "./data/"
 output_regex = re.compile("output-\d+")
 output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
 output_list.sort(key=lambda x: int(x.split("-")[-1]))
+print(output_list)
+output_list = ['output-2', 'output-6']
 displacements = []
 mps = []
 for output_name in output_list:

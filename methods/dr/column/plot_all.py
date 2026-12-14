@@ -29,10 +29,20 @@ plt.rc('font', family='serif', serif='Times')
 plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
-width = 3.487
+
+mpl.rcParams.update(
+    {
+        "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
+width = 0.75*5.90666
 height = width / 1.618
 scale = 1
-fig = plt.figure(figsize=(scale*width,1.3*scale*height),dpi=200)
+fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
 
 
 top_dir = "./data/"
@@ -43,7 +53,8 @@ for i,out in enumerate(output_list):
     print("{}: {}".format(i,out))
 
 marker_styles = ["1","2","3","4","x"]
-for data_tdir,ms in zip(output_list,marker_styles):
+names = ["Dynamic relaxation", "Newton Raphson"]
+for data_tdir,ms,n in zip(output_list,marker_styles,names):
     data_regex = re.compile("data-*")
     data_list = list(filter(data_regex.match,os.listdir(top_dir+data_tdir)))
     data_list.sort()
@@ -64,15 +75,16 @@ for data_tdir,ms in zip(output_list,marker_styles):
         vp = df["VP"].values
         #syy-syy_ref
         h = L / 2**refine
+        # h = 2**refine
         error = np.sum(np.abs(syy-syy_ref)*vp)/(rho*g*L*np.sum(vp))
         # np.linalg.norm(syy-syy_ref)*vp[0]/(rho*g*L*np.sum(vp)))
         data_h.append(h)
         data_e.append(error)
     data_h = np.array(data_h)
     data_e = np.array(data_e)
-    plt.scatter(1/data_h,data_e,label=data_tdir,marker=ms)
-plt.xlabel("1/h")
-plt.ylabel("Normalised error")
+    plt.scatter(1/data_h,data_e,label=n,marker=ms)
+plt.xlabel("Mesh refinement $1/h$")#$\leftindex^0l/h$
+plt.ylabel("Normalised stress error")
 plt.xscale("log")
 plt.yscale("log")
 

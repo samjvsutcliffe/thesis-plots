@@ -30,7 +30,19 @@ plt.rc('font', family='serif', serif='Times')
 plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
-ratio = 1.618
+plt.rc('hatch', linewidth=0.1)
+
+mpl.rcParams.update(
+    {
+        "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
+
+ratio = 2
 width = 5.9006*1
 height = width / ratio
 scale = 1

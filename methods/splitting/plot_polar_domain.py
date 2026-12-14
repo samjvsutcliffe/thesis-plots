@@ -41,5 +41,5 @@ for output_name in output_list:
         plt.xlim([0,20])
         plt.ylim([0,9])
         plt.savefig("outframes/frame_{}_{}.png".format(folder_name,i),dpi=1000)
-        plt.close("all")
+        # plt.close("all")
     plt.show()

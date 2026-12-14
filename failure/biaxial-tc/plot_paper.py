@@ -27,6 +27,11 @@ from matplotlib.patches import Rectangle
 from matplotlib.collections import PatchCollection
 from matplotlib import cm
 from multiprocessing import Pool
+
+import mpmplotter
+import mpmplotter.load
+import mpmplotter.plot
+
 plt.style.use("seaborn-paper")
 plt.rc('font', family='serif', serif='Times')
 # plt.rc('text', usetex=True)
@@ -34,6 +39,15 @@ plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
 plt.rcParams['figure.constrained_layout.use'] = True
+mpl.rcParams.update(
+    {
+        # "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
 
 width = 3.487
 height = width / 1.618
@@ -97,16 +111,8 @@ for output_name in output_list:
     output_dir = chalk_dir + "./{}/".format(output_name)
     plt.close("all")
     files = os.listdir(output_dir)
-    finalcsv = re.compile("sim(_0+)?_\d*\.vtk")
-    files_csvs = list(filter(finalcsv.match,files))
-    print(files_csvs)
 
-    framenumber_regex = re.compile("\d+")
-    files_csvs = list(map(lambda x: framenumber_regex.findall(x)[-1],files_csvs))
-    files_csvs.sort(key=int)
-    print("files: {}".format(files_csvs))
-
-    trim = 80e-3
+    trim = 70e-3
     xlim = [0+trim,0.24-trim]
     ylim = [0,0.18]
 
@@ -114,30 +120,29 @@ for output_name in output_list:
 
     def get_plot(i):
         fig = plt.figure(figsize=(width,height/aspect),dpi=200)
-        fname = files_csvs[i]
-        df = get_data_all(output_dir,fname)
-        print("Plot frame {}".format(i),flush=True)
-        ax = fig.add_subplot(111,aspect="equal")
+        data = mpmplotter.load.load_folder("{}/".format(output_dir))
+        p = mpmplotter.plot.plot(data,-1,colour_name="damage")
+        ax = plt.gca()
         loc = plticker.MultipleLocator(base=0.25)
         ax.xaxis.set_major_locator(loc)
         locy = plticker.MultipleLocator(base=0.25)
         ax.yaxis.set_major_locator(locy)
         ax.set_axisbelow(True)
-        patch_list=[]
-        for a_x, a_y,lx,ly,damage in zip(df["coord_x"],
-                                         df["coord_y"],
-                                         df["lx"],
-                                         df["ly"],
-                                         df["damage"]):
-            patch = Rectangle(
-                xy=(a_x-lx/2, a_y-ly/2) ,width=lx, height=ly,
-                fill=damage)
-            patch_list.append(patch)
-        #p = PatchCollection(patch_list,fc="none",ec="black")
-        p = PatchCollection(patch_list, cmap=cm.jet, alpha=1)
-        p.set_array(df["damage"])
-        p.set_clim([0,1])
-        ax.add_collection(p)
+        # patch_list=[]
+        # for a_x, a_y,lx,ly,damage in zip(df["coord_x"],
+        #                                  df["coord_y"],
+        #                                  df["lx"],
+        #                                  df["ly"],
+        #                                  df["damage"]):
+        #     patch = Rectangle(
+        #         xy=(a_x-lx/2, a_y-ly/2) ,width=lx, height=ly,
+        #         fill=damage)
+        #     patch_list.append(patch)
+        # #p = PatchCollection(patch_list,fc="none",ec="black")
+        # p = PatchCollection(patch_list, cmap=cm.jet, alpha=1)
+        # p.set_array(df["damage"])
+        # p.set_clim([0,1])
+        # ax.add_collection(p)
         #fig.colorbar(p,location="bottom",label="sig_{xx}")
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
@@ -159,12 +164,11 @@ for output_name in output_list:
         plt.axis('off')
         ax.grid(color='grey',which="both", linestyle='-',lw=0.1)
         #plt.tight_layout()
-        plt.savefig("outframes/frame_{}_{:05}.pgf".format(output_name,i),dpi=1000)
+        # plt.savefig("outframes/frame_{}_{:05}.pgf".format(output_name,i),dpi=1000)
         plt.savefig("outframes/frame_{}_{:05}.png".format(output_name,i),dpi=1000)
+        plt.savefig("outframes/frame_{}_{:05}.pdf".format(output_name,i),dpi=1000)
         plt.clf()
         #plt.show()
     if not os.path.isdir("./outframes/"):
         os.mkdir("./outframes/")
-
-    if len(files_csvs)>0:
-        get_plot(len(files_csvs)-1);
+    get_plot(-1)

@@ -43,11 +43,11 @@ for ls,outdir in zip(lines,output_list):
 
 plt.xlabel("Time (s)")
 plt.ylabel("Mass-damage (Kg)")
-plt.legend(["Mass scaling: $s = 1$",
-"Mass scaling: $s = 10$",
-"Mass scaling: $s = 100$",
-"Adaptive mass scaling",
-"Quasi-static stepping",
+plt.legend(["Mass scaling: $m^{\\mathrm{scale}} = 1$",
+            "Mass scaling: $m^{\\mathrm{scale}} = 10$",
+            "Mass scaling: $m^{\\mathrm{scale}} = 100$",
+            "Adaptive mass scaling",
+            "Quasi-static stepping",
 ]
             )
 plt.savefig("damage-time.pdf")

@@ -29,7 +29,12 @@ for i in [-1]:
     plt.savefig("outframes/frame_{}.pdf".format(i),dpi=1000)
     fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
     p = mpmplotter.plot.plot_outline(data,i)
+    ax = plt.gca()
     plt.xlim([0,29])
     plt.ylim([2,9])
+    x1, x2, y1, y2 = 1.25, 4, 5, 6.5
+    axins = ax.inset_axes([0.65, 0.40, 0.3, 0.5], xlim=(x1, x2), ylim=(y1, y2), xticklabels=[], yticklabels=[])
+    ax.indicate_inset_zoom(axins, edgecolor="black")
+    p = mpmplotter.plot.plot_outline(data,i,ax=axins)
     plt.savefig("outframes/frame_outline_{}.pdf".format(i),dpi=1000)
 plt.show()

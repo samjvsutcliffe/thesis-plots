@@ -95,7 +95,7 @@ def plot_tri(offset,size):
     # plt.plot(x,y)
 
 #plot_tri([1,-3],[1,1])
-plot_tri([0.5,-2.5],[1,1])
+plot_tri([0.5,-2.2],[1,1])
 
 plt.xlabel("Mesh refinement 1/h")
 plt.ylabel("Normalised stress error")

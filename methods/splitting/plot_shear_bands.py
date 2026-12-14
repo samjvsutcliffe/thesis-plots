@@ -19,27 +19,35 @@ scale = 1
 chalk_dir = "./data/"
 output_regex = re.compile("output-.*")
 output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
+output_list.sort()
 # output_list.sort(key=lambda x: int(x.split("-")[-1]))
 displacements = []
 mps = []
+# output_list = [output_list[-1],output_list[-2]]
 for output_name in output_list:
     folder_name = output_name
+    print(folder_name)
     data = mpmplotter.load.load_folder("./data/{}/".format(folder_name))
     df = mpmplotter.load.load_data(data,0)
-    # uid = df[(df["coord_x"]==df["coord_x"].max()) & (df["coord_y"]==df["coord_y"].max())]["uid"].values[0]
-    # df = mpmplotter.load.load_data(data,-1)
-    # print(output_name)
-    # #max_x = (df["coord_x"]+df["lx"]).max()
-    # max_x = df[df["uid"]==uid]["coord_x"].values[0]
-    # displacements.append(max_x)
-    # mps.append(int(output_name.split("-")[-1]))
-    # print("Max pos {}".format(max_x))
     fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
-    mpmplotter.plot.plot_outline(data,-1)
+    p = mpmplotter.plot.plot_outline(data,-1)
+    p.set_array(None)
+    p.set_facecolor((0.0,0.0,1.0,0.2))
+    # p.set_facecolors((0,0,1,0.1))
+    # p.set_facecolor("black")
+    # p.set_alpha(0.1)
+
     plt.xlim([0,20])
-    plt.ylim([0,9])
+    plt.ylim([0,11])
+    x1, x2, y1, y2 = 10.5, 11.5, 2, 3
+    ax = plt.gca()
+    axins = ax.inset_axes([0.40, 0.55, 0.4, 0.4], xlim=(x1, x2), ylim=(y1, y2), xticklabels=[], yticklabels=[])
+    ax.indicate_inset_zoom(axins, edgecolor="black",alpha=1)
+    p = mpmplotter.plot.plot_outline(data,-1,ax=axins)
+    p.set_facecolor((0.0,0.0,1.0,0.2))
     plt.savefig("outframes/frame_{}.pdf".format(folder_name),dpi=1000)
-plt.close("all")
+# plt.close("all")
+plt.show()
 
 # plt.figure()
 # plt.plot(mps,displacements)

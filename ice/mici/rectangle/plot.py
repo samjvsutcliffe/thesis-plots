@@ -1,4 +1,4 @@
-
+import matplotlib as mpl
 import os
 from matplotlib.patches import Rectangle
 from matplotlib.collections import PatchCollection
@@ -15,10 +15,21 @@ plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
 plt.rcParams['figure.constrained_layout.use'] = True
+mpl.rcParams.update(
+    {
+        "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
 
 
 top_dir = "./data/" # "/mnt/c/Temp/mici/"
 flist = os.listdir(top_dir)
+# output_regex = re.compile("output-PAPERJ-1.0.*")
+# flist = list(filter(output_regex.match,flist))
 # flist = ["output-erode_NIL_400.0","output-erode_NIL_600.0","output-erode_NIL_800.0"]
 
 for fname in flist:
@@ -30,8 +41,12 @@ for fname in flist:
     h = data["settings"]["RESOLUTION"]
     d_width = data["settings"]["DOMAIN-SIZE"][0]
     d_height = data["settings"]["DOMAIN-SIZE"][1] - (offset * h)
+    d_width = d_width * 0.7
     ratio = d_height / d_width
-    width = 10
+    # print(ratio)
+    # ratio = 0.2
+    # width = 10
+    width = 0.6*5.90666
     height = width * ratio
     scale = 10
     def transform(df):
@@ -62,8 +77,8 @@ for fname in flist:
         plt.ylim([0,d_height])
         # cmap = cm.get_cmap(None, 10)
         # p.set_cmap(cmap)
-        # p.set_clim([-0.3,0.8])
-        plt.colorbar(p)
+        p.set_clim([0,1])
+        plt.colorbar(p,label="Damage")
         plt.xlabel("(m)")
         plt.ylabel("(m)")
         day_in_second = 60*60*24

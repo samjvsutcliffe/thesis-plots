@@ -28,7 +28,7 @@ mpl.rcParams.update(
         'figure.constrained_layout.use':True
     }
 )
-f_width = 1*5.90666
+f_width = 0.75*5.90666
 f_height = f_width / 1.8
 
 
@@ -91,18 +91,18 @@ data_stable = np.array(data_stable)
 # plt.scatter(x[data_stable==True],y[data_stable==True],c=t[data_stable==True])
 #plt.scatter(x[data_stable==True],y[data_stable==True],c=t[data_stable==True])
 #plt.tricontour(x,y,t)
-cmin = t.min()
-cmax = t.max()
+# cmin = t.min()
+# cmax = t.max()
 dst = data_stable==True
-plt.scatter(x[dst],y[dst],c=t[dst])
-plt.clim(cmin,cmax)
+plt.scatter(x[dst],y[dst],label="Stable")
+# plt.clim(cmin,cmax)
 dsf = data_stable==False
-plt.scatter(x[dsf],y[dsf],c=t[dsf],marker="x")
-plt.clim(cmin,cmax)
-plt.ylabel("Pressure factor $\\beta$")
+plt.scatter(x[dsf],y[dsf],marker="x",label="Unstable")
+# plt.clim(cmin,cmax)
+plt.ylabel("Pressure factor $\\beta^{biot}$")
 plt.xlabel("Notch ratio $r$")
-plt.scatter([],[],label="Stable")
-plt.scatter([],[],marker="x",label="Unstable")
+# plt.scatter([],[],label="Stable")
+# plt.scatter([],[],marker="x",label="Unstable")
 plt.legend()
 # plt.colorbar()
 plt.savefig("stability.pdf")

@@ -92,6 +92,12 @@ chalk_dir ="./data/"
 output_regex = re.compile("output*")
 output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
 output_list.sort()
+print(output_list)
+output_list = [
+"output-adaptive-2.0-3.0",
+"output-adaptive-3.0-3.0",
+"output-adaptive-4.0-3.0",
+]
 
 for output_name in output_list:
     output_dir = chalk_dir + "./{}/".format(output_name)

@@ -25,17 +25,8 @@ mps = []
 for output_name in output_list:
     folder_name = output_name
     data = mpmplotter.load.load_folder("./data/{}/".format(folder_name))
-    # df = mpmplotter.load.load_data(data,0)
-    # uid = df[(df["coord_x"]==df["coord_x"].max()) & (df["coord_y"]==df["coord_y"].max())]["uid"].values[0]
-    # df = mpmplotter.load.load_data(data,-1)
-    # print(output_name)
-    # #max_x = (df["coord_x"]+df["lx"]).max()
-    # max_x = df[df["uid"]==uid]["coord_x"].values[0]
-    # displacements.append(max_x)
-    # mps.append(int(output_name.split("-")[-1]))
-    # print("Max pos {}".format(max_x))
     fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
-    p = mpmplotter.plot.plot(data,-1,colour_name="plastic-strain")
+    p = mpmplotter.plot.plot(data,-1,colour_name="plastic-strain",outline=True)
     plt.xlim([0,20])
     plt.ylim([0,7])
     fig.colorbar(p,location="bottom",label="Plastic strain")

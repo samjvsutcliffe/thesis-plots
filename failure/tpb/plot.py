@@ -73,7 +73,7 @@ folders.sort()
 plt.plot(data["disp"].values,data["load"].values,label="Experimental data")
 print(folders)
 #folders = ['output-adaptive-1.0-3.0', 'output-adaptive-2.0-3.0', 'output-adaptive-3.0-3.0', 'output-adaptive-4.0-3.0', 'output-adaptive-6.0-3.0', 'output-adaptive-8.0-3.0']
-folders = ['output-adaptive-1.0-3.0', 'output-adaptive-2.0-3.0', 'output-adaptive-4.0-3.0']
+folders = ['output-adaptive-2.0-3.0', 'output-adaptive-3.0-3.0', 'output-adaptive-4.0-3.0']
 for i in folders:
     print("loading folder: ",i)
     mpm = get_load("./{}/disp.csv".format(i))

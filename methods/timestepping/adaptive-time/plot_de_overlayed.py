@@ -53,8 +53,8 @@ for ls,outdir,m in zip(lines,output_list,mk):
 
 plt.xlabel("Time (s)")
 plt.ylabel("Mass-damage (Kg)")
-plt.legend(["Adaptive $\Delta d_{max}=0.1$",
-"Adaptive $\Delta d_{max}=0.5$",
+plt.legend(["Adaptive $\Delta d^{max}=0.1$",
+"Adaptive $\Delta d^{max}=0.5$",
 "Constant $\Delta t=0.5$ (s)",
 "Constant $\Delta t=10$ (s)",
             ])

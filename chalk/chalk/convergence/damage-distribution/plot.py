@@ -16,10 +16,20 @@ plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
 plt.rcParams['figure.constrained_layout.use'] = True
+mpl.rcParams.update(
+    {
+        # "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
 
 
 top_dir = "../data/"
 flist = os.listdir(top_dir)
+flist.reverse()
 
 for fname in flist:
     folder_name = "{}/{}".format(top_dir,fname)
@@ -31,9 +41,8 @@ for fname in flist:
     d_width = data["settings"]["DOMAIN-SIZE"][0]
     d_height = data["settings"]["DOMAIN-SIZE"][1]
     ratio = d_height / d_width
-    width = 10
+    width = 5.9*0.5
     height = width * ratio
-    scale = 10
     def transform(df):
         # coord_0 = df["coord_x"] - df["disp_x"]
         # df["coord_x"] = coord_0 +  df["disp_x"] * 0
@@ -52,7 +61,9 @@ for fname in flist:
         plt.ylim([0,d_height])
         # cmap = cm.get_cmap(None, 1)
         # p.set_cmap(cmap)
-        plt.colorbar(p)
+        p.set_clim([0,1])
+        plt.colorbar(p,shrink=0.7,label="Damage")
+        #plt.clim([0,1])
         plt.xlabel("(m)")
         plt.ylabel("(m)")
         plt.savefig("outframes/frame_{}.png".format(fname,i))

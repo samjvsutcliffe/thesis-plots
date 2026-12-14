@@ -1,3 +1,4 @@
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import pandas as pd
 import mpmplotter
@@ -12,18 +13,28 @@ plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
 plt.rcParams['figure.constrained_layout.use'] = True
+mpl.rcParams.update(
+    {
+        "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
 
 ratio = 1.16 # 1.618
 width = 5.9006*0.5
 height = width / ratio
 scale = 1
+fig = plt.figure(figsize=(scale*width,scale*height),dpi=200)
 chalk_dir = "./data/"
-output_regex = re.compile("output-\d+")
-output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
-output_list.sort(key=lambda x: int(x.split("-")[-1]))
+# output_regex = re.compile("output*")
+# output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
+# output_list.sort(key=lambda x: int(x.split("-")[-1]))
 displacements = []
 mps = []
-output_regex = re.compile("output-.*")
+output_regex = re.compile("output.*")
 output_list = list(filter(output_regex.match,os.listdir(chalk_dir)))
 # output_list.sort(key=lambda x: int(x.split("-")[-1]))
 displacements = []
@@ -38,7 +49,7 @@ for output_name in output_list:
 plt.xlabel("Displacement (m)")
 plt.ylabel("Force (kN)")
 # plt.legend()
-plt.savefig("outframes/load.pdf".format(),dpi=1000)
+plt.savefig("outframes/load.pdf".format(),dpi=1000,bbox_inches='tight')
 plt.show()
 
 # folder_name = "output-split"
@@ -59,4 +70,4 @@ plt.show()
 # plt.ylim([0,6])
 # plt.savefig("outframes/frame_{}.pgf".format(folder_name),dpi=1000)
 # plt.savefig("outframes/frame_{}.pdf".format(folder_name),dpi=1000)
-plt.show()
+# plt.show()

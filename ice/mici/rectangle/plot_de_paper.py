@@ -1,57 +1,57 @@
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import pandas as pd
 import json
 import os,re
 
-plt.style.use("seaborn-paper")
+# plt.style.use("seaborn-paper")
+
 plt.rc('font', family='serif', serif='Times')
-# plt.rc('text', usetex=True)
 plt.rc('xtick', labelsize=8)
 plt.rc('ytick', labelsize=8)
 plt.rc('axes', labelsize=8)
-scale = 2
-width = 3.487*scale
-# height = width / 1.400
-height = width / 1.618
+
+mpl.rcParams.update(
+    {
+        # "pgf.texsystem": "pdflatex",
+        "font.family": "serif",
+        "text.usetex": True,
+        # "pgf.rcfonts": False,
+        'figure.constrained_layout.use':True
+    }
+)
+plt.rcParams["lines.markeredgewidth"] = 1
+
+width = 0.75*5.90666
+height = width / 1.7
+# scale = 2
+# width = 3.487*scale
+# # height = width / 1.400
+# height = width / 1.618
 
 top_dir = "./data/"
-flist = "output-erode_NIL_800.0/"
-output_dir = top_dir+flist
 
-df = pd.read_csv(output_dir+"timesteps.csv")
-
-with open(output_dir+"./settings.json") as f:
-    json_settings = json.load(f)
-    h = json_settings["RESOLUTION"]
-    xlim = [0,json_settings["DOMAIN-SIZE"][0]]
-    ylim = [0,json_settings["DOMAIN-SIZE"][1]]
-    thresh_energy = json_settings["CRITERIA-ENERGY"]
-    thresh_oobf = json_settings["CRITERIA-OOBF"]
-
-thresh_scale = 0.01
-
+output_regex = re.compile("output-*")
+output_list = list(filter(output_regex.match,os.listdir(top_dir)))
+output_list.sort()
 fig,ax = plt.subplots(figsize=(width,height),dpi=200)
-ax_damage = ax.twinx()
-ax.set_yscale("log")
-time = df["time"].values
-damage = df["damage"].values
-energy = df["energy"].values
-oobf = df["oobf"].values
-# plt.xlim([00,400])
-ax_damage.plot(time,damage ,label="Damage",color="black")
-ax.plot(time,energy,label="Energy")
-ax.plot(time,oobf,label="OOBF")
-ax.axhline(thresh_oobf,c="green",ls="--")
 
-plt.xlabel("Time (s)")
+for outdir in output_list:
+    output_dir = "{}./{}/".format(top_dir,outdir)
+    df = pd.read_csv(output_dir+"timesteps.csv")
+    day_in_second = 60*60*24
+    time = df["time"].values/day_in_second
+    step = df["steps"].values
+    damage = df["damage"].values
+    height = outdir.split("-")[-3]
+    plt.plot(time,damage ,label="h={} (m)".format(height),marker="x")
+
+plt.xlim([0,1])
+plt.xlabel("Time (d)")
 lines, labels = ax.get_legend_handles_labels()
-lines2, labels2 = ax_damage.get_legend_handles_labels()
-ax_damage.legend(lines+lines2, labels+labels2, loc=0)
-ax_damage.set_ylim(bottom=0)
-ax.set_ylabel("Dynamic criteria")
-ax.set_xlabel("Time (s)")
-ax.set_ylim(bottom=1e-4)
-ax_damage.set_ylabel("Mass-Damage (kg)")
-plt.tight_layout()
-plt.savefig("de.pdf")
+ax.legend(lines, labels, loc=0)
+ax.set_ylim(bottom=0)
+ax.set_ylabel("Mass-Damage (kg)")
+# plt.tight_layout()
+plt.savefig("de.pdf",bbox_inches='tight')
 plt.show()
